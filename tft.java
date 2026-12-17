@@ -5,8 +5,15 @@ public class tft{
 
     static class Objeto implements Serializable {
         String nombre;
-        int dañoBase;
+        int dañoBase; //el daño base inicial siempre será 50
         String calidad;
+        /* 5 tipos de calidad aleatoriamente (probabilidades no equitativas)
+        1. Horrible: -20 de daño --> 30 (15%)
+        2. Malo: -10 de daño --> 40 (20%)
+        3. Normal: +0 de daño --> 50 (30%)
+        4. Bueno: +10 de daño -- 60 (20%)
+        5. Extraordinario: +20 de daño --> 70 (15%)
+         */
     }
 
     static class Campeon implements Serializable{
