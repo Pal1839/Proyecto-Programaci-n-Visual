@@ -168,7 +168,7 @@ public class tft{
 
                 case 13:
                     //Guardar SOLO nombres de todos los campeones generados
-                    
+
                     break;
 
                 case 14:
@@ -178,7 +178,7 @@ public class tft{
 
                 case 15:
                     //salir de la partida
-                    System.out.println("¡Hasta la próxima partida!");
+                    System.out.println("¡Hasta la próxima!");
                 
                 default:
                     System.out.println("Introduce una opción válida entre 1 y 15");
