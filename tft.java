@@ -1,3 +1,9 @@
+import java.io.BufferedWriter;
+import java.io.EOFException;
+import java.io.IOException;
+import java.io.FileInputStream;
+import java.io.FileWriter;
+import java.io.ObjectInputStream;
 import java.io.Serializable;
 import java.util.Scanner;
 
@@ -97,6 +103,47 @@ public class tft{
         }
     }
 
+    public static int cargarEquipo (Campeon [] c, String archivoBinario){
+        int tope = 0;
+        try {
+            ObjectInputStream flujo = new ObjectInputStream(new FileInputStream(archivoBinario));
+            Campeon heroe = (Campeon)flujo.readObject(); 
+
+            while(heroe != null){
+                c[tope] = heroe;
+                tope++;
+                heroe = (Campeon)flujo.readObject();
+            }
+            flujo.close();
+
+        } catch(EOFException eof){
+            System.out.println("Fin del archivo");
+        } catch (IOException e) {
+            System.out.println("Error al leer el archivo");
+        } catch (ClassNotFoundException ex){
+            System.out.println("Se ha encontrado un objeto de una clase desconocida");
+        }
+        return tope;
+    }
+
+    public static void guardarNombreTXT (Campeon [] a, Campeon [] r, int topeAzul, int topeRojo, String nombreArchivo){
+        try {
+            BufferedWriter bw = new BufferedWriter(new FileWriter(nombreArchivo));
+            for(int i = 0; i < topeAzul; i++){
+                bw.write(a[i].nombre);
+                bw.newLine();
+            }
+            for(int i = 0; i < topeRojo; i++){
+                bw.write(r[i].nombre);
+                bw.newLine();
+            }
+            
+            bw.close();
+        } catch (IOException e) {
+            System.out.println("Se ha detectado algún error al escribir en el archivo");
+        }
+    }
+
     public static void mostrarMenu (){
        System.out.println("\n---MENÚ DE INVOCACIONES---");
             System.out.println("1. Generar campeón");
@@ -170,6 +217,10 @@ public class tft{
 
                 case 2:
                     //Sube 1 nivel el campeón seleccionado
+
+                    //Ifs para filtrar 1) Qué equipo se selecciona para mandar el array correspondiente
+                    //y 2) para determinar si hay o no campeones generados
+
                     System.out.println("Introduce el equipo al que pertenece el campeón que debe subir de nivel ->");
                         equipo = sc.next();
                     if(equipo.equalsIgnoreCase("rojo")){
@@ -198,8 +249,6 @@ public class tft{
                 case 3:
                     //Indicar equipos y pos. y modificar atributos de campeón
 
-                    //Ifs para filtrar 1) Qué equipo se selecciona para mandar el array correspondiente
-                    //y 2) para determinar si hay o no campeones generados
                     System.out.println("Introduce el equipo al que pertenece el campeón a modificar ->");
                         equipo = sc.next();
                     if(equipo.equalsIgnoreCase("rojo")){
@@ -254,7 +303,7 @@ public class tft{
                     break;
 
                 case 5:
-                    //Indicar equipo y pos. y eliminar dicho campeón
+                    //Indicar equipo y pos. y eliminar dicho campeón. Eliminar también los objetos que tenga para que no pasen al siguiente que ocupe esa pos.
                     System.out.println("Introduce el equipo al que pertenece el campeón a eliminar ->");
                         equipo = sc.next();
                     if(equipo.equalsIgnoreCase("rojo")){
@@ -308,7 +357,7 @@ public class tft{
                     break;
                 
                 case 7:
-                    //Indicar equipo, id. y nombre a eliminar
+                    //Indicar equipo, id. y nombre de objeto a eliminar
                     System.out.println("Introduce el equipo al que pertenece el campeón con el objeto a eliminar ->");
                         equipo = sc.next();
                     if(equipo.equalsIgnoreCase("rojo")){
@@ -350,18 +399,20 @@ public class tft{
                     break;
 
                 case 11:
-                    //Almacenar cada equipo en su respectivo archivo binario
+                    //Almacenar cada equipo en su respectivo archivo binario desde el array
 
                     break;
 
                 case 12:
-                    //Cargar cada equipo de su respectivo archivo binario
+                    //Cargar cada equipo en el array desde su respectivo archivo binario + valores a los topes
 
+                    topeEquipoAzul = cargarEquipo(equipoAzul, "equipo_azul.dat");
+                    topeEquipoRojo = cargarEquipo(equipoRojo, "equipo_rojo.dat");
                     break;
 
                 case 13:
                     //Guardar SOLO nombres de todos los campeones generados
-
+                    guardarNombreTXT(equipoAzul, equipoRojo, topeEquipoAzul, topeEquipoRojo, "nombre_campeones.txt");
                     break;
 
                 case 14:
@@ -377,7 +428,8 @@ public class tft{
                     System.out.println("Introduce una opción válida entre 1 y 15");
                     break;
             }
-         } while (opcion != 15);
+
+        } while (opcion != 15);
 
     }
 
