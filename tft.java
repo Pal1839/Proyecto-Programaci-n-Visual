@@ -71,22 +71,28 @@ public class tft{
     }
 
     public static void buscarCampeon (Scanner sc, Campeon [] c, int tope){
+        //Declaramos la string a buscar, el índice para recorrer el array y la condición de encontrado
         String campeon;
         int i = 0;
-        boolean encontrado = false;
+        boolean busca = false;
+
+        //Petición del campeón por scanner
         System.out.print("¿Qué campeón quieres buscar? -> ");
         campeon = sc.next();
 
-        while (i < tope || encontrado == false){
+        //Búsqueda con índice pero con while para interrumpir la búsqueda
+        while (i < tope && busca == false){
             if (c[i].nombre.equals(campeon)){
                 System.out.println("Este es el campeón que buscas:");
                 System.out.println("ID: " + c[i].id + ", Nombre: " + 
                 c[i].nombre + ", Rol: " + c[i].rol + ", Nivel: " +
-                c[i].nivel + ", Vida: " + c[i].vida + ", Habilidad especial: " +
-                c[i].habilidadEspecial);
+                c[i].nivel + ", Vida: " + c[i].vida + ", Daño base: " + 
+                c[i].dañoBase + ", Habilidad especial: " + c[i].habilidadEspecial);
+                busca = true;
             }
+            i++;
         }
-        if(encontrado == false){
+        if(busca == false){
             System.out.println("No hemos encontrado a tu campeón. Inténtalo de nuevo.");
         }
     }
