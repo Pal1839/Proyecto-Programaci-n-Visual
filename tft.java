@@ -70,7 +70,27 @@ public class tft{
         return x;
     }
 
-    
+    public static void buscarCampeon (Scanner sc, Campeon [] c, int tope){
+        String campeon;
+        int i = 0;
+        boolean encontrado = false;
+        System.out.print("¿Qué campeón quieres buscar? -> ");
+        campeon = sc.next();
+
+        while (i < tope || encontrado == false){
+            if (c[i].nombre.equals(campeon)){
+                System.out.println("Este es el campeón que buscas:");
+                System.out.println("ID: " + c[i].id + ", Nombre: " + 
+                c[i].nombre + ", Rol: " + c[i].rol + ", Nivel: " +
+                c[i].nivel + ", Vida: " + c[i].vida + ", Habilidad especial: " +
+                c[i].habilidadEspecial);
+            }
+        }
+        if(encontrado == false){
+            System.out.println("No hemos encontrado a tu campeón. Inténtalo de nuevo.");
+        }
+    }
+
     public static void mostrarMenu (){
        System.out.println("\n---MENÚ DE INVOCACIONES---");
             System.out.println("1. Generar campeón");
