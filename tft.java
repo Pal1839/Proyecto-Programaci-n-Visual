@@ -76,6 +76,42 @@ public class tft{
         return x;
     }
 
+    public static String filtrarEquipo (Scanner sc, int topeEquipoAzul, int topeEquipoRojo){
+        String equipo; 
+        System.out.println("Introduce el equipo en el que quieres trabajar ->");
+            String e = sc.next();
+        if(e.equalsIgnoreCase("rojo")){
+            equipo = "rojo";
+        }
+        else if(e.equalsIgnoreCase("azul")){
+            equipo = "azul";
+        }
+        else{
+            System.out.println("Introduce uno de los colores de equipo válidos (rojo o azul)");
+            equipo = "vacio";
+        }
+        return equipo;
+    }
+
+    public static int generarCampeon (Scanner sc, Campeon [] c, int tope){
+        String rol;
+        System.out.print("Introduce el nombre de tu campeón -> ");
+        c[tope].nombre = sc.nextLine();
+        System.out.print("Introduce el rol de " + c[tope].nombre + " (asesino, tanque, mago, soporte o luchador) -> ");
+        rol = sc.nextLine();
+        while(!rol.equalsIgnoreCase("asesino") && 
+           !rol.equalsIgnoreCase("tanque") &&
+           !rol.equalsIgnoreCase("mago") && 
+           !rol.equalsIgnoreCase("soporte") && 
+           !rol.equalsIgnoreCase("luchador")){
+
+            System.out.print("Introduce un rol válido -> ");
+            rol = sc.nextLine();
+
+        }
+        return tope++;
+    }
+
     public static void buscarCampeon (Scanner sc, Campeon [] c, int tope){
         //Declaramos la string a buscar, el índice para recorrer el array y la condición de encontrado
         String campeon;
@@ -176,7 +212,7 @@ public class tft{
         int topeEquipoRojo = 0, topeEquipoAzul = 0; //Los inicializo a 0 para quitar errores
         //Los topes habrá que determinarlos según los metodos de creación del campeón y de los de carga de archivos. Se irán editando al eliminar y hacer cosas en general.
         
-        String equipo;
+        
 
         Scanner sc = new Scanner (System.in);
 
@@ -188,7 +224,7 @@ public class tft{
             equipoAzul[i] = new Campeon();
         }
 
-        System.out.println("Videojuego TeamfightTactics del GRUPO P formado por "+
+        System.out.println("Videojuego TeamfightTactics del GRUPO P, formado por "+
                             "Pablo Ascanio Carballo, " + 
                             "Paloma García Navas, " +
                             "Pablo Riquelme Vegas " +
@@ -202,221 +238,242 @@ public class tft{
             switch (opcion) {
                 case 1:
                     //Creación del campeón
-                    System.out.println("Introduce el equipo al que quieres añadir un campeón ->");
-                        equipo = sc.next();
-                    if(equipo.equalsIgnoreCase("rojo")){
-                        //Método para equipoRojo
+
+                    if(filtrarEquipo(sc, topeEquipoAzul, topeEquipoRojo).equals("rojo")){
+                        if(topeEquipoRojo == 5){
+                            System.out.println("El equipo rojo ya está completo. Prueba a eliminar un campeón antes de añadir otro nuevo");
+                        }
+                        else{
+                            topeEquipoRojo = generarCampeon(sc, equipoRojo, topeEquipoRojo);
+                        } 
                     }
-                    else if(equipo.equalsIgnoreCase("azul")){
-                        //Método para equipo azul   
-                    }            
-                    else{
-                        System.out.println("Introduce uno de los colores de equipo válidos (rojo o azul)");
-                    }
+                    else if (filtrarEquipo(sc, topeEquipoAzul, topeEquipoRojo).equals("azul")){
+                        if(topeEquipoAzul == 5){
+                            System.out.println("El equipo azul ya está completo. Prueba a eliminar un campeón antes de añadir otro nuevo");
+                        }
+                        else{
+                            topeEquipoAzul = generarCampeon(sc, equipoAzul, topeEquipoAzul);
+                            System.out.println(topeEquipoAzul);
+                        } 
+                    }                    
+                    
                     break;
 
                 case 2:
                     //Sube 1 nivel el campeón seleccionado
 
-                    //Ifs para filtrar 1) Qué equipo se selecciona para mandar el array correspondiente
-                    //y 2) para determinar si hay o no campeones generados
-
-                    System.out.println("Introduce el equipo al que pertenece el campeón que debe subir de nivel ->");
-                        equipo = sc.next();
-                    if(equipo.equalsIgnoreCase("rojo")){
+                    if(filtrarEquipo(sc, topeEquipoAzul, topeEquipoRojo).equals("rojo")){
                         if(topeEquipoRojo == 0){
-                            System.out.println("Aún no hay campeones en el equipo rojo." +
-                                               " Genera alguno primero y vuelve a intentarlo");
+                            System.out.println("El equipo rojo está vacío. Genera un campeón primero y vuelve a intentarlo");
                         }
                         else{
-                           //Aquí va el método 
+                            //subirNivel (sc, equipoRojo);
                         }
                     }
-                    else if(equipo.equalsIgnoreCase("azul")){
+                    else if (filtrarEquipo(sc, topeEquipoAzul, topeEquipoRojo).equals("azul")){
                         if(topeEquipoAzul == 0){
-                            System.out.println("Aún no hay campeones en el equipo azul." +
-                                               " Genera alguno primero y vuelve a intentarlo");
+                            System.out.println("El equipo azul está vacío. Genera un campeón primero y vuelve a intentarlo");
                         }
                         else{
-                            //Aquí va el método
+                            //subirNivel (sc, equipoAzul);
                         }
                     }
-                    else{
-                        System.out.println("Introduce uno de los colores de equipo válidos (rojo o azul)");
-                    }
+                                        
                     break;
 
                 case 3:
                     //Indicar equipos y pos. y modificar atributos de campeón
 
-                    System.out.println("Introduce el equipo al que pertenece el campeón a modificar ->");
-                        equipo = sc.next();
-                    if(equipo.equalsIgnoreCase("rojo")){
+                    if(filtrarEquipo(sc, topeEquipoAzul, topeEquipoRojo).equals("rojo")){
                         if(topeEquipoRojo == 0){
-                            System.out.println("Aún no hay campeones en el equipo rojo." +
-                                               " Genera alguno primero y vuelve a intentarlo");
+                            System.out.println("El equipo rojo está vacío. Genera un campeón primero y vuelve a intentarlo");
                         }
                         else{
-                            //Aquí va el método
+                            //modificarCampeon (sc, equipoRojo);
                         }
                     }
-                    else if(equipo.equalsIgnoreCase("azul")){
+                    else if (filtrarEquipo(sc, topeEquipoAzul, topeEquipoRojo).equals("azul")){
                         if(topeEquipoAzul == 0){
-                            System.out.println("Aún no hay campeones en el equipo azul." +
-                                               " Genera alguno primero y vuelve a intentarlo");
+                            System.out.println("El equipo azul está vacío. Genera un campeón primero y vuelve a intentarlo");
                         }
                         else{
-                            //Aquí va el método
+                            //modificarCampeon (sc, equipoAzul);
                         }
                     }
-                    else{
-                        System.out.println("Introduce uno de los colores de equipo válidos (rojo o azul)");
-                    }
+
                     break;
 
                 case 4:
                     //Seleccionar un equipo e introducir nombre, muestra pos. y atributos
                     
-                    System.out.println("Introduce el equipo en el que quieres buscar ->");
-                        equipo = sc.next();
-                    if(equipo.equalsIgnoreCase("rojo")){
+                    if(filtrarEquipo(sc, topeEquipoAzul, topeEquipoRojo).equals("rojo")){
                         if(topeEquipoRojo == 0){
-                            System.out.println("Aún no hay campeones en el equipo rojo." +
-                                               " Genera alguno primero y vuelve a intentarlo");
+                            System.out.println("El equipo rojo está vacío. Genera un campeón primero y vuelve a intentarlo");
                         }
                         else{
-                            //buscarCampeon(sc, equipoRojo, topeEquipoRojo);
+                            buscarCampeon(sc, equipoRojo, topeEquipoRojo);
                         }
                     }
-                    else if(equipo.equalsIgnoreCase("azul")){
+                    else if (filtrarEquipo(sc, topeEquipoAzul, topeEquipoRojo).equals("azul")){
                         if(topeEquipoAzul == 0){
-                            System.out.println("Aún no hay campeones en el equipo azul." +
-                                               " Genera alguno primero y vuelve a intentarlo");
+                            System.out.println("El equipo azul está vacío. Genera un campeón primero y vuelve a intentarlo");
                         }
                         else{
-                            //buscarCampeon(sc, equipoAzul, topeEquipoAzul);
+                            buscarCampeon(sc, equipoAzul, topeEquipoAzul);
                         }
                     }
-                    else{
-                        System.out.println("Introduce uno de los colores de equipo válidos (rojo o azul)");
-                    }
+
                     break;
 
                 case 5:
                     //Indicar equipo y pos. y eliminar dicho campeón. Eliminar también los objetos que tenga para que no pasen al siguiente que ocupe esa pos.
-                    System.out.println("Introduce el equipo al que pertenece el campeón a eliminar ->");
-                        equipo = sc.next();
-                    if(equipo.equalsIgnoreCase("rojo")){
+                    
+                    if(filtrarEquipo(sc, topeEquipoAzul, topeEquipoRojo).equals("rojo")){
                         if(topeEquipoRojo == 0){
-                            System.out.println("Aún no hay campeones en el equipo rojo." +
-                                               " Genera alguno primero y vuelve a intentarlo");
+                            System.out.println("El equipo rojo está vacío. Genera un campeón primero y vuelve a intentarlo");
                         }
                         else{
-                            //Aquí va el método
+                            //topeEquipoRojo = //eliminarCampeon(sc, equipoRojo, topeEquipoRojo);
                         }
                     }
-                    else if(equipo.equalsIgnoreCase("azul")){
+                    else if (filtrarEquipo(sc, topeEquipoAzul, topeEquipoRojo).equals("azul")){
                         if(topeEquipoAzul == 0){
-                            System.out.println("Aún no hay campeones en el equipo azul." +
-                                               " Genera alguno primero y vuelve a intentarlo");
+                            System.out.println("El equipo azul está vacío. Genera un campeón primero y vuelve a intentarlo");
                         }
                         else{
-                            //Aquí va el método
+                            //topeEquipoAzul = //eliminarCampeon(sc, equipoAzul, topeEquipoAzul);
                         }
                     }
-                    else{
-                        System.out.println("Introduce uno de los colores de equipo válidos (rojo o azul)");
-                    }
+                    
                     break;
 
                 case 6:
                     //Indicar equipo y pos., dar SOLO nombre de objeto, atributos aleatorios (orden alf.)
-                    System.out.println("Introduce el equipo al que pertenece el campeón al que quieres equipar un objeto ->");
-                        equipo = sc.next();
-                    if(equipo.equalsIgnoreCase("rojo")){
+                    
+                    if(filtrarEquipo(sc, topeEquipoAzul, topeEquipoRojo).equals("rojo")){
                         if(topeEquipoRojo == 0){
-                            System.out.println("Aún no hay campeones en el equipo rojo." +
-                                               " Genera alguno primero y vuelve a intentarlo");
+                            System.out.println("El equipo rojo está vacío. Genera un campeón primero y vuelve a intentarlo");
                         }
                         else{
-                            //Aquí va el método
+                            //generarObjeto(sc, equipoRojo);
                         }
                     }
-                    else if(equipo.equalsIgnoreCase("azul")){
+                    else if (filtrarEquipo(sc, topeEquipoAzul, topeEquipoRojo).equals("azul")){
                         if(topeEquipoAzul == 0){
-                            System.out.println("Aún no hay campeones en el equipo azul." +
-                                               " Genera alguno primero y vuelve a intentarlo");
+                            System.out.println("El equipo azul está vacío. Genera un campeón primero y vuelve a intentarlo");
                         }
                         else{
-                            //Aquí va el método
+                            //subirNivel (sc, equipoAzul);
                         }
                     }
-                    else{
-                        System.out.println("Introduce uno de los colores de equipo válidos (rojo o azul)");
-                    }
+
                     break;
                 
                 case 7:
                     //Indicar equipo, id. y nombre de objeto a eliminar
-                    System.out.println("Introduce el equipo al que pertenece el campeón con el objeto a eliminar ->");
-                        equipo = sc.next();
-                    if(equipo.equalsIgnoreCase("rojo")){
+
+                    if(filtrarEquipo(sc, topeEquipoAzul, topeEquipoRojo).equals("rojo")){
                         if(topeEquipoRojo == 0){
-                            System.out.println("Aún no hay campeones en el equipo rojo." +
-                                               " Genera alguno primero y vuelve a intentarlo");
+                            System.out.println("El equipo rojo está vacío. Genera un campeón primero y vuelve a intentarlo");
                         }
                         else{
-                            //Aquí va el método
+                            //eliminarObjeto(sc, equipoRojo);
                         }
                     }
-                    else if(equipo.equalsIgnoreCase("azul")){
+                    else if (filtrarEquipo(sc, topeEquipoAzul, topeEquipoRojo).equals("azul")){
                         if(topeEquipoAzul == 0){
-                            System.out.println("Aún no hay campeones en el equipo azul." +
-                                               " Genera alguno primero y vuelve a intentarlo");
+                            System.out.println("El equipo azul está vacío. Genera un campeón primero y vuelve a intentarlo");
                         }
                         else{
-                            //Aquí va el método
+                            //eliminarObjeto(sc, equipoAzul);
                         }
                     }
-                    else{
-                        System.out.println("Introduce uno de los colores de equipo válidos (rojo o azul)");
-                    }
+
                     break;
 
                 case 8:
                     //Muestra ambos equipos con campeones (todo) + objetos (todo)
+                    if(topeEquipoAzul == 0 && topeEquipoRojo == 0){
+                        System.out.println("Aún no hay campeones registrados en ningún equipo." +
+                                            "Genera alguno primero y vuelve a intentarlo");                        
+                    }
+                    else if (topeEquipoRojo == 0){
+                        System.out.println("Aún no hay campeones en el equipo rojo.");
 
+                        //mostrarEquipos(equipoRojo, equipoAzul, topeEquipoRojo, topeEquipoAzul);
+                    }
+                    else if (topeEquipoAzul == 0){
+                        System.out.println("Aún no hay campeones en el equipo azul");
+                        //mostrarEquipos(equipoRojo, equipoAzul, topeEquipoRojo, topeEquipoAzul);
+                    }
+                    else{
+                        //mostrarEquipos(equipoRojo, equipoAzul, topeEquipoRojo, topeEquipoAzul);
+                    }
                     break;
 
                 case 9:
                     //Simulación de batalla por turnos
-                    
+                    if(topeEquipoAzul == 0 || topeEquipoRojo == 0){
+                        System.out.println("Al menos uno de los equipos no tiene campeones. " +
+                                            "Asegúrate de que ambos equipos se encuentren en condiciones de pelear " +
+                                            "antes de comenzar la batalla.");
+                    }
+                    else{
+                        //simularBatalla(equipoRojo, equipoAzul, topeEquipoRojo, topeEquipoAzul);
+                    }
                     break;
 
                 case 10:
                     //Elimina todos los campeones y objetos de los 2 equipos
 
+                    //eliminarTodo(equipoRojo, equipoAzul, topeEquipoRojo, topeEquipoAzul);
                     break;
 
                 case 11:
                     //Almacenar cada equipo en su respectivo archivo binario desde el array
-
-                    break;
+                    if(topeEquipoAzul == 0 && topeEquipoRojo == 0){
+                        System.out.println("Aún no hay campeones registrados en ningún equipo. " +
+                                            "Genera alguno primero y vuelve a intentarlo");                        
+                    }
+                    else if (topeEquipoRojo == 0){
+                        System.out.println("Aún no hay campeones en el equipo rojo.");
+                        //guardarEquipo (equipoAzul, topeEquipoAzul, "equipo_azul.dat");
+                    }
+                    else if (topeEquipoAzul == 0){
+                        System.out.println("Aún no hay campeones en el equipo azul");
+                        //guardarEquipo (equipoRojo, topeEquipoRojo, "equipo_rojo.dat");
+                    }
+                    else{
+                        //De momento pongo dos métodos separados pero creo que se puede hacer en uno solo, ya veremos
+                            //guardarEquipo (equipoRojo, topeEquipoRojo, "equipo_rojo.dat");
+                            //guardarEquipo (equipoAzul, topeEquipoAzul, "equipo_azul.dat");
+                    }
+                    break;                    
 
                 case 12:
                     //Cargar cada equipo en el array desde su respectivo archivo binario + valores a los topes
 
-                    topeEquipoAzul = cargarEquipo(equipoAzul, "equipo_azul.dat");
                     topeEquipoRojo = cargarEquipo(equipoRojo, "equipo_rojo.dat");
+                    topeEquipoAzul = cargarEquipo(equipoAzul, "equipo_azul.dat");
+                    
                     break;
 
                 case 13:
                     //Guardar SOLO nombres de todos los campeones generados
-                    guardarNombreTXT(equipoAzul, equipoRojo, topeEquipoAzul, topeEquipoRojo, "nombre_campeones.txt");
+
+                    if(topeEquipoAzul == 0 && topeEquipoRojo == 0){
+                        System.out.println("Aún no hay campeones registrados en ningún equipo. " +
+                                            "Genera alguno primero y vuelve a intentarlo");
+                    }
+                    else{
+                        guardarNombreTXT(equipoAzul, equipoRojo, topeEquipoAzul, topeEquipoRojo, "nombre_campeones.txt");
+                    }   
                     break;
 
                 case 14:
                     //Muestra SOLO los nombres almacenados de campeones
+
+                    //mostrarNombresTXT();
 
                     break;
 
