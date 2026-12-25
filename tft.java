@@ -181,7 +181,7 @@ public class tft{
     }
 
     public static void mostrarMenu (){
-       System.out.println("\n---MENÚ DE Campeones---");
+       System.out.println("\n---MENÚ DE INVOCACIÓN---");
             System.out.println("1. Generar campeón");
             System.out.println("2. Subir nivel campeón");
             System.out.println("3. Modificar campeón");
