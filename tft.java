@@ -88,7 +88,7 @@ public class tft{
         boolean decision;
         
         do{
-            System.out.println(prompt);
+            System.out.println(prompt + " (S/N)");
             if(sc.nextLine().equalsIgnoreCase('s')){
                 decision = true;
             }
@@ -123,7 +123,8 @@ public class tft{
 
         //TODO: explicar el método
 
-        String rol;        
+        String rol;    
+        c[tope].id = tope;    
         System.out.print("Introduce el nombre de tu campeón -> ");
         c[tope].nombre = sc.nextLine();
         System.out.print("Introduce el rol de " + c[tope].nombre + " (asesino, tanque, mago, soporte o luchador) -> ");
@@ -139,6 +140,17 @@ public class tft{
 
         }
         c[tope].rol = rol;
+        c[tope].nivel = 1;
+        if(tomaDecision(sc, "¿Quieres introducir manualmente el resto de atributos el Campeón? (en su defecto, serán generados aleatoriamente) -> ")){
+            c[tope].vida = leerEnteroEnRango(sc, "Introduce un valor de vida para " + c[tope].nombre + " -> ", 700, 1000);
+            c[tope].dañoBase = leerEnteroEnRango(sc, "Introduce un valor de daño base para " + c[tope].nombre + " -> ", 100, 150);
+            c[tope].habilidadEspecial = leerEnteroEnRango(sc, "Introduce un valor de habilidad para " + c[tope].nombre + " -> ", 150, 200);
+        }
+        else{
+            c[tope].vida = (int) (Math.random()*(1000 - 700 + 1)) + 700;
+            c[tope].dañoBase = (int) (Math.random()*(150 - 100 + 1)) + 100;
+            c[tope].habilidadEspecial = (int) (Math.random()*(200 - 150 + 1)) + 150;
+        }
         return ++tope;
     }
 
