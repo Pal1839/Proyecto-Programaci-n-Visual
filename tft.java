@@ -123,7 +123,13 @@ public class tft{
             rol = sc.nextLine();
 
         }
+        c[tope].rol = rol;
         return ++tope;
+    }
+
+    public static void subirNivel (Scanner sc, Campeon [] c, int tope){
+        int pos = leerEnteroEnRango(sc, "Indica la posición que ocupa el Campeón que quieres que suba de nivel", 0, tope);
+        c[pos].nivel += 1;
     }
 
     public static void buscarCampeon (Scanner sc, Campeon [] c, int tope){
@@ -229,7 +235,7 @@ public class tft{
         Campeon [] equipoAzul = new Campeon[MAX_CAMPEONES];
 
         int opcion;
-        int topeEquipoRojo = 0, topeEquipoAzul = 0; //Los inicializo a 0 para quitar errores
+        int topeEquipoRojo = 0, topeEquipoAzul = 0; 
         // LEER ---> Los topes habrá que determinarlos según los metodos de creación del campeón y de los de carga de archivos. Se irán editando al eliminar y hacer cosas en general.
         
         
@@ -265,7 +271,7 @@ public class tft{
                             System.out.println("El equipo rojo está completo. Elimina un campeón antes de generar otro y vuelve a intentarlo.");
                         }
                         else{
-                            generarCampeon(sc, equipoRojo, topeEquipoRojo);
+                            topeEquipoRojo = generarCampeon(sc, equipoRojo, topeEquipoRojo);
                         }
                     }
                     else{
@@ -273,7 +279,7 @@ public class tft{
                             System.out.println("El equipo azul está lleno. Elimina un campeón antes de generar otro y vuelve a intentarlo.");
                         }
                         else{
-                            generarCampeon(sc, equipoAzul, topeEquipoAzul);
+                            topeEquipoAzul = generarCampeon(sc, equipoAzul, topeEquipoAzul);
                         }
                     }                    
                     
@@ -287,7 +293,7 @@ public class tft{
                             System.out.println("El equipo rojo está vacío. Genera un campeón primero y vuelve a intentarlo.");
                         }
                         else{
-                            //TODO: subirNivel(sc, equipoRojo);
+                            //TODO: subirNivel(sc, equipoRojo, topeEquipoRojo);
                         }
                     }
                     else{
@@ -295,7 +301,7 @@ public class tft{
                             System.out.println("El equipo azul está vacío. Genera un campeón primero y vuelve a intentarlo.");
                         }
                         else{
-                            //TODO: subirNivel(sc, equipoAzul);
+                            //TODO: subirNivel(sc, equipoAzul, topeEquipoAzul);
                         }
                     }
                                         
