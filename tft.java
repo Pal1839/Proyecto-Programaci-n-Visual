@@ -84,21 +84,19 @@ public class tft{
         return x;
     }
 
-    public static boolean tomaDecision (Scanner sc, String prompt){
-        boolean decision;
-        
-        do{
-            System.out.println(prompt + " (S/N)");
-            if(sc.nextLine().equalsIgnoreCase('s')){
-                decision = true;
-            }
-            else if(sc.nectLine().equalsIgnoreCase('n')){
-                decision = false;
-            }
-        } while (!sc.nextLine().equalsIgnoreCase('s') && !sc.nectLine().equalsIgnoreCase('n'));
+    public static boolean tomaDecision(Scanner sc, String prompt) {
 
-        return decision;
-    }
+        //TODO: explicar el método
+
+        String decision;
+
+        do {
+            System.out.println(prompt + " (S/N)");
+            decision = sc.nextLine().trim();
+        } while (!decision.equalsIgnoreCase("s") && !decision.equalsIgnoreCase("n"));
+
+    return decision.equalsIgnoreCase("s");
+}
 
     public static Campeon[] filtrarEquipo (Scanner sc, Campeon [] r, Campeon [] a, int topeEquipoAzul, int topeEquipoRojo){
 
@@ -116,7 +114,6 @@ public class tft{
         else{
             return a;
         }
-        
     }
 
     public static int generarCampeon (Scanner sc, Campeon [] c, int tope){
@@ -221,6 +218,32 @@ public class tft{
         if(busca == false){
             System.out.println("No hemos encontrado a tu campeón. Inténtalo de nuevo.");
         }
+    }
+
+    public static int eliminarCampeon (Scanner sc, Campeon [] c, int tope){
+
+        //TODO: Explicar el método
+
+        int pos = leerEnteroEnRango(sc, "Introduce la posición que ocupa el Campeón que quieres eliminar -> ", 0, tope);
+        if(tomaDecision(sc, "Se eliminará a " + c[pos].nombre + ", ¿quieres continuar?")){
+            c[pos].id = c[tope - 1].id;
+            c[pos].nombre = c[tope - 1].nombre;
+            c[pos].rol = c[tope - 1].rol;
+            c[pos].nivel = c[tope - 1].nivel;
+            c[pos].vida = c[tope - 1].vida;
+            c[pos].dañoBase = c[tope - 1].dañoBase;
+            c[pos].habilidadEspecial = c[tope - 1].habilidadEspecial;
+            c[pos].objetos = c[tope - 1].objetos;
+            c[pos].cantidadObjetos = c[tope - 1].cantidadObjetos;
+
+            //Limpiamos los objetos del Campeón que hemos movido para que no se guarden si se genera otro Campeón
+            c[tope - 1].cantidadObjetos = 0;
+            c[tope - 1].objetos = null;
+
+            tope--;
+        }
+        
+        return tope;
     }
 
     public static int cargarEquipo (Campeon [] c, String archivoBinario){
@@ -379,7 +402,7 @@ public class tft{
                             System.out.println("El equipo rojo está vacío. Genera un campeón primero y vuelve a intentarlo.");
                         }
                         else{
-                            //TODO: modificarCampeon(sc, equipoRojo, topeEquipoRojo);
+                            modificarCampeon(sc, equipoRojo, topeEquipoRojo);
                         }
                     }
                     else{
@@ -387,7 +410,7 @@ public class tft{
                             System.out.println("El equipo azul está vacío. Genera un campeón primero y vuelve a intentarlo.");
                         }
                         else{
-                            //TODO: modificarCampeon(sc, equipoAzul, topeEquipoAzul);
+                            modificarCampeon(sc, equipoAzul, topeEquipoAzul);
                         }
                     }
 
@@ -423,7 +446,7 @@ public class tft{
                             System.out.println("El equipo rojo está vacío. Genera un campeón primero y vuelve a intentarlo.");
                         }
                         else{
-                            //TODO: topeEquipoRojo = eliminarCampeon(sc, equipoRojo, topeEquipoRojo);
+                            topeEquipoRojo = eliminarCampeon(sc, equipoRojo, topeEquipoRojo);
                         }
                     }
                     else{
@@ -431,7 +454,7 @@ public class tft{
                             System.out.println("El equipo azul está vacío. Genera un campeón primero y vuelve a intentarlo.");
                         }
                         else{
-                            //TODO: topeEquipoAzul = eliminarCampeon(sc, equipoAzul, topeEquipoAzul);
+                            topeEquipoAzul = eliminarCampeon(sc, equipoAzul, topeEquipoAzul);
                         }
                     }
                     
