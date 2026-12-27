@@ -36,7 +36,9 @@ public class tft{
 
     public static int leerEntero (Scanner sc, String prompt){
 
-        //LEER ---> Habrá que ver si lo usamos o no (no tiene pinta porq todos van con rango), por quitarlo. Si se quedaq hay que explicarlo
+        /* El método crea la variabl en la que guardar la entrada por teclado.
+        El bucle while permite distinguir si se ha introducido un entero o no y envía un mensaje si no ha sido así
+        */
         
         int x;      
         
@@ -91,12 +93,12 @@ public class tft{
         String decision;
 
         do {
-            System.out.println(prompt + " (S/N)");
+            System.out.println(prompt + " (S/N) -> ");
             decision = sc.nextLine().trim();
         } while (!decision.equalsIgnoreCase("s") && !decision.equalsIgnoreCase("n"));
 
-    return decision.equalsIgnoreCase("s");
-}
+        return decision.equalsIgnoreCase("s");
+    }
 
     public static Campeon[] filtrarEquipo (Scanner sc, Campeon [] r, Campeon [] a, int topeEquipoAzul, int topeEquipoRojo){
 
@@ -118,6 +120,21 @@ public class tft{
 
     public static void ordenarAlfabetico (Objeto [] o, int cantObj){
 
+        /* 
+        Con el doble bucle for se recorren todas las posiciones del array objeto y se comparan con i+n (hasta el límite) en el bucle de j.
+        Con '.compareToIgnoreCase()' vemos cuál tiene más valor alfabéticamente y podemos diferenciar cuál va primero y cuál después sin tener en cuenta mayúsculas o minúsculas
+        La variable temp permite almacenar el objeto que aparece antes en el array para poder asignarlo a o[j]
+        */ 
+
+        for (int i = 0; i < cantObj - 1; i++) {
+            for (int j = i + 1; j < cantObj; j++) {
+                if (o[i].nombre != null && o[j].nombre != null && o[i].nombre.compareToIgnoreCase(o[j].nombre) > 0) {
+                    Objeto temp = o[i];
+                    o[i] = o[j];
+                    o[j] = temp;
+                }
+            }
+        }
     }
 
     public static int generarCampeon (Scanner sc, Campeon [] c, int tope){
@@ -142,7 +159,7 @@ public class tft{
         }
         c[tope].rol = rol;
         c[tope].nivel = 1;
-        if(tomaDecision(sc, "¿Quieres introducir manualmente el resto de atributos el Campeón? (en su defecto, serán generados aleatoriamente) -> ")){
+        if(tomaDecision(sc, "¿Quieres introducir manualmente el resto de atributos el Campeón? (en su defecto, serán generados aleatoriamente) ")){
             c[tope].vida = leerEnteroEnRango(sc, "Introduce un valor de vida para " + c[tope].nombre + " -> ", 700, 1000);
             c[tope].dañoBase = leerEnteroEnRango(sc, "Introduce un valor de daño base para " + c[tope].nombre + " -> ", 100, 150);
             c[tope].habilidadEspecial = leerEnteroEnRango(sc, "Introduce un valor de habilidad para " + c[tope].nombre + " -> ", 150, 200);
@@ -168,11 +185,11 @@ public class tft{
         String newRol;
         
         int pos = leerEnteroEnRango(sc, "Indica la posición que ocupa el Campeón que quieres modificar", 0, tope - 1);
-        if(tomaDecision(sc, "¿Quieres modificar el nombre? -> ")){
+        if(tomaDecision(sc, "¿Quieres modificar el nombre? ")){
             System.out.println("Introduce el nuevo nombre del Campeón -> ");
             c[pos].nombre = sc.nextLine();
         }
-        if(tomaDecision(sc, "¿Quieres modificar el rol? -> ")){
+        if(tomaDecision(sc, "¿Quieres modificar el rol? ")){
             System.out.println("Introduce el nuevo rol del Campeón (asesino, tanque, mago, soporte o luchador) -> ");
             newRol = sc.nextLine();
             while(!newRol.equalsIgnoreCase("asesino") && 
@@ -186,13 +203,13 @@ public class tft{
             }
             c[pos].rol = newRol;
         }
-        if(tomaDecision(sc, "¿Quieres modificar su vida? -> ")){
+        if(tomaDecision(sc, "¿Quieres modificar su vida? ")){
             c[pos].vida = leerEntero(sc, "Introduce el nuevo valor de vida del Campeón -> ");
         }
-        if(tomaDecision(sc, "¿Quieres modificar su daño base? -> ")){
+        if(tomaDecision(sc, "¿Quieres modificar su daño base? ")){
             c[pos].dañoBase = leerEntero(sc, "Introduce el nuevo valor de daño del Campeón -> ");
         }
-        if(tomaDecision(sc, "¿Quieres modificar su habilidad especial? -> ")){
+        if(tomaDecision(sc, "¿Quieres modificar su habilidad especial? ")){
             c[pos].habilidadEspecial = leerEntero(sc, "Introduce la nueva habilidad del Campeón -> ");
         }
     }
@@ -229,7 +246,7 @@ public class tft{
         //TODO: Explicar el método
 
         int pos = leerEnteroEnRango(sc, "Introduce la posición que ocupa el Campeón que quieres eliminar -> ", 0, tope - 1);
-        if(tomaDecision(sc, "Se eliminará a " + c[pos].nombre + ", ¿quieres continuar?")){
+        if(tomaDecision(sc, "Se eliminará a " + c[pos].nombre + ", ¿quieres continuar? ")){
             c[pos].id = c[tope - 1].id;
             c[pos].nombre = c[tope - 1].nombre;
             c[pos].rol = c[tope - 1].rol;
@@ -284,7 +301,9 @@ public class tft{
             c[pos].objetos[c[pos].cantidadObjetos].dañoBase = 50 + mod;
             c[pos].cantidadObjetos += 1;
 
-            ordenarAlfabetico(c[pos].objetos, c[pos].cantidadObjetos);
+            if(c[pos].cantidadObjetos > 1){
+                ordenarAlfabetico(c[pos].objetos, c[pos].cantidadObjetos);
+            }
 
         }
         else{
@@ -507,14 +526,14 @@ public class tft{
                     break;
 
                 case 6:
-                    //Indicar equipo y pos., dar SOLO nombre de objeto, atributos aleatorios (orden alf.)
+                    //Indicar equipo y pos., dar SOLO nombre de objeto, atributos aleatorios (orden alfabético)
                     
                     if (filtrarEquipo(sc, equipoRojo, equipoAzul, topeEquipoAzul, topeEquipoRojo) == equipoRojo){
                         if(topeEquipoRojo == 0){
                             System.out.println("El equipo rojo está vacío. Genera un campeón primero y vuelve a intentarlo.");
                         }
                         else{
-                            //TODO: equiparObjeto(sc, equipoRojo, topeEquipoRojo);
+                            equiparObjeto(sc, equipoRojo, topeEquipoRojo);
                         }
                     }
                     else{
@@ -522,14 +541,14 @@ public class tft{
                             System.out.println("El equipo azul está vacío. Genera un campeón primero y vuelve a intentarlo.");
                         }
                         else{
-                            //TODO: equiparObjeto(sc, equipoAzul, topeEquipoAzul);
+                            equiparObjeto(sc, equipoAzul, topeEquipoAzul);
                         }
                     }
 
                     break;
                 
                 case 7:
-                    //Indicar equipo, id. y nombre de objeto a eliminar
+                    //Indicar equipo, id. y nombre de objeto a eliminar. Volver a ordenar tras eliminar
 
                     if (filtrarEquipo(sc, equipoRojo, equipoAzul, topeEquipoAzul, topeEquipoRojo) == equipoRojo){
                         if(topeEquipoRojo == 0){
