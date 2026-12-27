@@ -304,11 +304,22 @@ public class tft{
             if(c[pos].cantidadObjetos > 1){
                 ordenarAlfabetico(c[pos].objetos, c[pos].cantidadObjetos);
             }
-
         }
         else{
             System.out.println("Este Campeón ha alcanzado el límite de objetos. Elimina uno primero antes de generar otro.");
         }
+    }
+
+    public static int eliminarObjeto (Scanner sc, Campeon [] c, int tope){
+        int pos = leerEnteroEnRango(sc, "Introduce la posición que ocupa el Campeón con el objeto que quieres eliminar", 0, tope - 1);
+        int posObj = leerEnteroEnRango(sc, "Introduce la posición que ocupa el objeto que quieres eliminar", 0, c[pos].cantidadObjetos - 1);
+        if(tomaDecision(sc, "Se eliminará " + c[pos].objetos[posObj].nombre + ", ¿quieres continuar? ")){
+            c[pos].objetos[posObj].nombre = c[pos].objetos[c[pos].cantidadObjetos - 1].nombre;
+            c[pos].objetos[posObj].dañoBase = c[pos].objetos[c[pos].cantidadObjetos - 1].dañoBase;
+            c[pos].objetos[posObj].calidad = c[pos].objetos[c[pos].cantidadObjetos - 1].calidad;
+            
+        }
+        return c[pos].cantidadObjetos--;
     }
 
     public static int cargarEquipo (Campeon [] c, String archivoBinario){
