@@ -116,6 +116,10 @@ public class tft{
         }
     }
 
+    public static void ordenarAlfabetico (Objeto [] o, int cantObj){
+
+    }
+
     public static int generarCampeon (Scanner sc, Campeon [] c, int tope){
 
         //TODO: explicar el método
@@ -155,7 +159,7 @@ public class tft{
 
         //Se lee un número de entrada desde teclado que equivale al id del Campeón y se incrementa su variable 'nivel' en 1
 
-        int pos = leerEnteroEnRango(sc, "Indica la posición que ocupa el Campeón que quieres que suba de nivel", 0, tope);
+        int pos = leerEnteroEnRango(sc, "Indica la posición que ocupa el Campeón que quieres que suba de nivel", 0, tope - 1);
         c[pos].nivel += 1;
     }
 
@@ -163,7 +167,7 @@ public class tft{
 
         String newRol;
         
-        int pos = leerEnteroEnRango(sc, "Indica la posición que ocupa el Campeón que quieres modificar", 0, tope);
+        int pos = leerEnteroEnRango(sc, "Indica la posición que ocupa el Campeón que quieres modificar", 0, tope - 1);
         if(tomaDecision(sc, "¿Quieres modificar el nombre? -> ")){
             System.out.println("Introduce el nuevo nombre del Campeón -> ");
             c[pos].nombre = sc.nextLine();
@@ -224,7 +228,7 @@ public class tft{
 
         //TODO: Explicar el método
 
-        int pos = leerEnteroEnRango(sc, "Introduce la posición que ocupa el Campeón que quieres eliminar -> ", 0, tope);
+        int pos = leerEnteroEnRango(sc, "Introduce la posición que ocupa el Campeón que quieres eliminar -> ", 0, tope - 1);
         if(tomaDecision(sc, "Se eliminará a " + c[pos].nombre + ", ¿quieres continuar?")){
             c[pos].id = c[tope - 1].id;
             c[pos].nombre = c[tope - 1].nombre;
@@ -244,6 +248,48 @@ public class tft{
         }
         
         return tope;
+    }
+
+    public static void equiparObjeto (Scanner sc, Campeon [] c, int tope){
+        int pos = leerEnteroEnRango(sc, "Introduce la posición del Campeón al que quieres dar un objeto", 0, tope - 1);
+        int probCalidad, mod;
+        if(c[pos].cantidadObjetos < 3){
+            
+            System.out.print("Introduce el nombre del objeto -> ");
+            c[pos].objetos[c[pos].cantidadObjetos].nombre = sc.nextLine();
+
+            probCalidad = Math.random();
+
+            if(probCalidad <= 0.15){
+                c[pos].objetos[c[pos].cantidadObjetos].calidad = "Horrible";
+                mod = -20;
+            }
+            else if (probCalidad > 0.15 && probCalidad <= 0.35){
+                c[pos].objetos[c[pos].cantidadObjetos].calidad = "Malo";
+                mod = -10;
+            }
+            else if (probCalidad > 0.35 && probCalidad <= 0.65){
+                c[pos].objetos[c[pos].cantidadObjetos].calidad = "Normal";
+                mod = 0;
+            }
+            else if (probCalidad > 0.65 && probCalidad <= 0.85){
+                c[pos].objetos[c[pos].cantidadObjetos].calidad = "Bueno";
+                mod = 10;
+            }
+            else if (probCalidad > 0.85 && probCalidad <= 1){
+                c[pos].objetos[c[pos].cantidadObjetos].calidad = "Extraordinario";
+                mod = 20;
+            }
+            
+            c[pos].objetos[c[pos].cantidadObjetos].dañoBase = 50 + mod;
+            c[pos].cantidadObjetos += 1;
+
+            ordenarAlfabetico(c[pos].objetos, c[pos].cantidadObjetos);
+
+        }
+        else{
+            System.out.println("Este Campeón ha alcanzado el límite de objetos. Elimina uno primero antes de generar otro.");
+        }
     }
 
     public static int cargarEquipo (Campeon [] c, String archivoBinario){
@@ -468,7 +514,7 @@ public class tft{
                             System.out.println("El equipo rojo está vacío. Genera un campeón primero y vuelve a intentarlo.");
                         }
                         else{
-                            //TODO: generarObjeto(sc, equipoRojo, topeEquipoRojo);
+                            //TODO: equiparObjeto(sc, equipoRojo, topeEquipoRojo);
                         }
                     }
                     else{
@@ -476,7 +522,7 @@ public class tft{
                             System.out.println("El equipo azul está vacío. Genera un campeón primero y vuelve a intentarlo.");
                         }
                         else{
-                            //TODO: generarObjeto(sc, equipoAzul, topeEquipoAzul);
+                            //TODO: equiparObjeto(sc, equipoAzul, topeEquipoAzul);
                         }
                     }
 
