@@ -301,6 +301,7 @@ public class tft{
             }
             
             c[pos].objetos[c[pos].cantidadObjetos].dañoBase = 50 + mod;
+            System.out.println(c[pos].objetos[c[pos].cantidadObjetos].nombre + " tendrá un ataque de " + (50 + mod) + " puntos.");
             c[pos].cantidadObjetos += 1;
 
             if(c[pos].cantidadObjetos > 1){
