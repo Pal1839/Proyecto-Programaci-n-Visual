@@ -157,6 +157,7 @@ public class tft{
             rol = sc.nextLine();
 
         }
+        c[tope].objetos = new Objeto[3];
         c[tope].rol = rol;
         c[tope].nivel = 1;
         if(tomaDecision(sc, "¿Quieres introducir manualmente el resto de atributos el Campeón? (en su defecto, serán generados aleatoriamente) ")){
@@ -269,7 +270,8 @@ public class tft{
 
     public static void equiparObjeto (Scanner sc, Campeon [] c, int tope){
         int pos = leerEnteroEnRango(sc, "Introduce la posición del Campeón al que quieres dar un objeto", 0, tope - 1);
-        int probCalidad, mod;
+        double probCalidad;
+        int mod;
         if(c[pos].cantidadObjetos < 3){
             
             System.out.print("Introduce el nombre del objeto -> ");
