@@ -273,7 +273,7 @@ public class tft{
         double probCalidad;
         int mod;
         if(c[pos].cantidadObjetos < 3){
-            
+            c[pos].objetos[c[pos].cantidadObjetos] = new Objeto();
             System.out.print("Introduce el nombre del objeto -> ");
             c[pos].objetos[c[pos].cantidadObjetos].nombre = sc.nextLine();
 
