@@ -269,7 +269,7 @@ public class tft{
     }
 
     public static void equiparObjeto (Scanner sc, Campeon [] c, int tope){
-        int pos = leerEnteroEnRango(sc, "Introduce la posición del Campeón al que quieres dar un objeto", 0, tope - 1);
+        int pos = leerEnteroEnRango(sc, "Introduce la posición del Campeón al que quieres dar un objeto -> ", 0, tope - 1);
         double probCalidad;
         int mod;
         if(c[pos].cantidadObjetos < 3){
@@ -313,8 +313,8 @@ public class tft{
     }
 
     public static int eliminarObjeto (Scanner sc, Campeon [] c, int tope){
-        int pos = leerEnteroEnRango(sc, "Introduce la posición que ocupa el Campeón con el objeto que quieres eliminar", 0, tope - 1);
-        int posObj = leerEnteroEnRango(sc, "Introduce la posición que ocupa el objeto que quieres eliminar", 0, c[pos].cantidadObjetos - 1);
+        int pos = leerEnteroEnRango(sc, "Introduce la posición que ocupa el Campeón con el objeto que quieres eliminar -> ", 0, tope - 1);
+        int posObj = leerEnteroEnRango(sc, "Introduce la posición que ocupa el objeto que quieres eliminar -> ", 0, c[pos].cantidadObjetos - 1);
         if(tomaDecision(sc, "Se eliminará " + c[pos].objetos[posObj].nombre + ", ¿quieres continuar? ")){
             c[pos].objetos[posObj].nombre = c[pos].objetos[c[pos].cantidadObjetos - 1].nombre;
             c[pos].objetos[posObj].dañoBase = c[pos].objetos[c[pos].cantidadObjetos - 1].dañoBase;
