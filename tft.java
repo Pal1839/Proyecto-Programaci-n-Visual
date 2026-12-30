@@ -137,6 +137,32 @@ public class tft{
         }
     }
 
+    public static int buscarObjeto (Scanner sc, String prompt, Campeon [] c, int pos){
+        //Declaramos la string a buscar, el índice para recorrer el array, la condición de encontrado y una variable que almacenará la pos del objeto a buscar para devolverla
+        String objeto;
+        int i = 0;
+        boolean busca = false;
+
+        //Petición del campeón por scanner
+        System.out.print(prompt);
+        objeto = sc.nextLine();
+
+        //Búsqueda con índice pero con while para interrumpir la búsqueda
+        while (i < c[pos].cantidadObjetos && busca == false){
+            if (c[pos].objetos[i].nombre.equalsIgnoreCase(objeto)){
+                busca = true;
+            }
+            else{
+                i++;
+            }
+        }
+        if(busca == false){
+            System.out.println("No hemos encontrado el objeto que buscas. Inténtalo de nuevo.");
+            i = -1;
+        }
+        return i;
+    }
+
     public static int generarCampeon (Scanner sc, Campeon [] c, int tope){
 
         //TODO: explicar el método
@@ -271,7 +297,8 @@ public class tft{
     public static void equiparObjeto (Scanner sc, Campeon [] c, int tope){
         int pos = leerEnteroEnRango(sc, "Introduce la posición del Campeón al que quieres dar un objeto -> ", 0, tope - 1);
         double probCalidad;
-        int mod;
+        int mod = 0;
+
         if(c[pos].cantidadObjetos < 3){
             c[pos].objetos[c[pos].cantidadObjetos] = new Objeto();
             System.out.print("Introduce el nombre del objeto -> ");
@@ -315,14 +342,106 @@ public class tft{
 
     public static int eliminarObjeto (Scanner sc, Campeon [] c, int tope){
         int pos = leerEnteroEnRango(sc, "Introduce la posición que ocupa el Campeón con el objeto que quieres eliminar -> ", 0, tope - 1);
-        int posObj = leerEnteroEnRango(sc, "Introduce la posición que ocupa el objeto que quieres eliminar -> ", 0, c[pos].cantidadObjetos - 1);
+        int posObj = buscarObjeto(sc, "Introduce el nombre del objeto que quieres eliminar -> ", c, pos);
         if(tomaDecision(sc, "Se eliminará " + c[pos].objetos[posObj].nombre + ", ¿quieres continuar? ")){
             c[pos].objetos[posObj].nombre = c[pos].objetos[c[pos].cantidadObjetos - 1].nombre;
             c[pos].objetos[posObj].dañoBase = c[pos].objetos[c[pos].cantidadObjetos - 1].dañoBase;
             c[pos].objetos[posObj].calidad = c[pos].objetos[c[pos].cantidadObjetos - 1].calidad;
-            
+
+            c[pos].cantidadObjetos -= 1;
+
+            if(c[pos].cantidadObjetos > 1){
+                ordenarAlfabetico(c[pos].objetos, c[pos].cantidadObjetos);
+            }
         }
-        return c[pos].cantidadObjetos--;
+        return c[pos].cantidadObjetos;
+    }
+
+    public static void mostrarEquipos (Campeon [] r, Campeon [] a, int topeRojo, int topeAzul){
+        if (topeRojo == 0){
+            System.out.println("Aún no hay campeones en el equipo rojo.");
+            System.out.println("-----EQUIPO AZUL-----");
+            for(int i = 0; i < topeAzul; i++){
+
+                System.out.println("-----CAMPEÓN " + i + "-----");
+                System.out.println("ID: " + c[i].id + ", Nombre: " + 
+                    c[i].nombre + ", Rol: " + c[i].rol + ", Nivel: " +
+                    c[i].nivel + ", Vida: " + c[i].vida + ", Daño base: " + 
+                    c[i].dañoBase + ", Habilidad especial: " + c[i].habilidadEspecial);
+
+                if(a[i].cantidadObjetos > 0){
+                    for (int j = 0; j < a[i].cantidadObjetos; j++){
+
+                        System.out.println("-----OBJETOS DE " + c[i].nombre + "-----");
+                        System.out.println("Nombre: " + c[i].objetos[j].nombre +
+                                        ", Calidad: " + c[i].objetos[j].calidad +
+                                        ", Daño: " + c[i].objetos[j].dañoBase);
+                    }
+                }
+            }  
+        }
+        else if (topeAzul == 0){
+            System.out.println("Aún no hay campeones en el equipo azul");
+            System.out.println("-----EQUIPO ROJO-----");
+            for(int i = 0; i < topeAzul; i++){
+
+                System.out.println("-----CAMPEÓN " + i + "-----");
+                System.out.println("ID: " + c[i].id + ", Nombre: " + 
+                    c[i].nombre + ", Rol: " + c[i].rol + ", Nivel: " +
+                    c[i].nivel + ", Vida: " + c[i].vida + ", Daño base: " + 
+                    c[i].dañoBase + ", Habilidad especial: " + c[i].habilidadEspecial);
+
+                if(a[i].cantidadObjetos > 0){
+                    for (int j = 0; j < a[i].cantidadObjetos; j++){
+
+                        System.out.println("-----OBJETOS DE " + c[i].nombre + "-----");
+                        System.out.println("Nombre: " + c[i].objetos[j].nombre +
+                                        ", Calidad: " + c[i].objetos[j].calidad +
+                                        ", Daño: " + c[i].objetos[j].dañoBase);
+                    }
+                }
+            }
+        }
+        else{
+            System.out.println("-----EQUIPO ROJO-----");
+            for(int i = 0; i < topeRojo; i++){
+
+                System.out.println("-----CAMPEÓN " + i + "-----");
+                System.out.println("ID: " + c[i].id + ", Nombre: " + 
+                    c[i].nombre + ", Rol: " + c[i].rol + ", Nivel: " +
+                    c[i].nivel + ", Vida: " + c[i].vida + ", Daño base: " + 
+                    c[i].dañoBase + ", Habilidad especial: " + c[i].habilidadEspecial);
+
+                if(a[i].cantidadObjetos > 0){
+                    for (int j = 0; j < a[i].cantidadObjetos; j++){
+
+                        System.out.println("-----OBJETOS DE " + c[i].nombre + "-----");
+                        System.out.println("Nombre: " + c[i].objetos[j].nombre +
+                                        ", Calidad: " + c[i].objetos[j].calidad +
+                                        ", Daño: " + c[i].objetos[j].dañoBase);
+                    }
+                }
+            }
+            System.out.println("-----EQUIPO AZUL-----");
+            for(int i = 0; i < topeAzul; i++){
+               
+                System.out.println("-----CAMPEÓN " + i + "-----");
+                System.out.println("ID: " + c[i].id + ", Nombre: " + 
+                    c[i].nombre + ", Rol: " + c[i].rol + ", Nivel: " +
+                    c[i].nivel + ", Vida: " + c[i].vida + ", Daño base: " + 
+                    c[i].dañoBase + ", Habilidad especial: " + c[i].habilidadEspecial);
+
+                if(a[i].cantidadObjetos > 0){
+                    for (int j = 0; j < a[i].cantidadObjetos; j++){
+
+                        System.out.println("-----OBJETOS DE " + c[i].nombre + "-----");
+                        System.out.println("Nombre: " + c[i].objetos[j].nombre +
+                                        ", Calidad: " + c[i].objetos[j].calidad +
+                                        ", Daño: " + c[i].objetos[j].dañoBase);
+                    }
+                }
+            }
+        }
     }
 
     public static int cargarEquipo (Campeon [] c, String archivoBinario){
@@ -400,6 +519,7 @@ public class tft{
         Campeon [] equipoRojo = new Campeon[MAX_CAMPEONES];
         Campeon [] equipoAzul = new Campeon[MAX_CAMPEONES];
 
+
         int opcion;
         int topeEquipoRojo = 0, topeEquipoAzul = 0; 
         // LEER ---> Los topes habrá que determinarlos según los metodos de creación del campeón y de los de carga de archivos. Se irán editando al eliminar y hacer cosas en general.
@@ -410,10 +530,12 @@ public class tft{
 
         for (int i = 0; i < equipoRojo.length; i++){
             equipoRojo[i] = new Campeon();
+            
         } 
 
         for(int i = 0; i < equipoAzul.length; i++){
             equipoAzul[i] = new Campeon();
+            
         }
 
         System.out.println("Videojuego TeamfightTactics del GRUPO P, formado por "+
@@ -569,7 +691,7 @@ public class tft{
                             System.out.println("El equipo rojo está vacío. Genera un campeón primero y vuelve a intentarlo.");
                         }
                         else{
-                            //TODO: eliminarObjeto(sc, equipoRojo, topeEquipoRojo);
+                            eliminarObjeto(sc, equipoRojo, topeEquipoRojo);
                         }
                     }
                     else{
@@ -577,7 +699,7 @@ public class tft{
                             System.out.println("El equipo azul está vacío. Genera un campeón primero y vuelve a intentarlo.");
                         }
                         else{
-                            //TODO: eliminarObjeto(sc, equipoAzul, topeEquipoAzul);
+                            eliminarObjeto(sc, equipoAzul, topeEquipoAzul);
                         }
                     }
 
@@ -589,17 +711,8 @@ public class tft{
                         System.out.println("Aún no hay campeones registrados en ningún equipo." +
                                             "Genera alguno primero y vuelve a intentarlo");                        
                     }
-                    else if (topeEquipoRojo == 0){
-                        System.out.println("Aún no hay campeones en el equipo rojo.");
-
-                        //TODO: mostrarEquipos(equipoRojo, equipoAzul, topeEquipoRojo, topeEquipoAzul);
-                    }
-                    else if (topeEquipoAzul == 0){
-                        System.out.println("Aún no hay campeones en el equipo azul");
-                        //TODO: mostrarEquipos(equipoRojo, equipoAzul, topeEquipoRojo, topeEquipoAzul);
-                    }
                     else{
-                        //TODO: mostrarEquipos(equipoRojo, equipoAzul, topeEquipoRojo, topeEquipoAzul);
+                        mostrarEquipos(equipoRojo, equipoAzul, topeEquipoRojo, topeEquipoAzul);
                     }
                     break;
 
