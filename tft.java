@@ -167,7 +167,12 @@ public class tft{
 
         //TODO: explicar el método
 
-        String rol;    
+        String rol;
+
+        if(c[tope] = null){
+            c[tope] = new Campeon();
+        }
+
         c[tope].id = tope;    
         System.out.print("Introduce el nombre de tu campeón -> ");
         c[tope].nombre = sc.nextLine();
@@ -444,6 +449,16 @@ public class tft{
         }
     }
 
+    public static vois eliminarTodo (Campeon [] r, Campeon [] a, int topeRojo, int topeAzul){
+        for(int i = 0; i < topeRojo; i++){
+            r[i] = null;
+
+        }
+        for(int j = 0; j < topeAzul; j++){
+            a[j] = null;
+        }
+    }
+    
     public static int cargarEquipo (Campeon [] c, String archivoBinario){
 
         //TODO: explicar el método
@@ -731,7 +746,8 @@ public class tft{
                 case 10:
                     //Elimina todos los campeones y objetos de los 2 equipos
 
-                    //TODO: eliminarTodo(equipoRojo, equipoAzul, topeEquipoRojo, topeEquipoAzul);
+                    eliminarTodo(equipoRojo, equipoAzul, topeEquipoRojo, topeEquipoAzul);
+                    
                     topeEquipoRojo = 0;
                     topeEquipoAzul = 0;
 
@@ -746,18 +762,10 @@ public class tft{
                         System.out.println("Aún no hay campeones registrados en ningún equipo. " +
                                             "Genera alguno primero y vuelve a intentarlo");                        
                     }
-                    else if (topeEquipoRojo == 0){
-                        System.out.println("Aún no hay campeones en el equipo rojo.");
-                        //TODO: guardarEquipo (equipoAzul, topeEquipoAzul, "equipo_azul.dat");
-                    }
-                    else if (topeEquipoAzul == 0){
-                        System.out.println("Aún no hay campeones en el equipo azul");
-                        //TODO: guardarEquipo (equipoRojo, topeEquipoRojo, "equipo_rojo.dat");
-                    }
                     else{
-                        //De momento pongo dos métodos separados pero creo que se puede hacer en uno solo, ya veremos
-                            //TODO: guardarEquipo (equipoRojo, topeEquipoRojo, "equipo_rojo.dat");
-                            //TODO: guardarEquipo (equipoAzul, topeEquipoAzul, "equipo_azul.dat");
+                        // LEER ---> Mejor un método y dentro filtrar si algun equpo vacío (solo 1) y ya hacer la escritura individual
+
+                            //TODO: guardarEquipo (equipoRojo, topeEquipoRojo, "equipo_rojo.dat", equipoAzul, topeEquipoAzul, "equipo_azul.dat");
                     }
                     break;                    
 
